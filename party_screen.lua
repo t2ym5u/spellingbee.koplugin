@@ -121,6 +121,7 @@ end
 
 function PartyScreen:_stopClock()
     self._clock_gen = (self._clock_gen or 0) + 1
+    if self.clock then self.clock:stop() end
     self.clock = nil
 end
 
@@ -132,7 +133,12 @@ function PartyScreen:_onTick(gen)
         self:_endRound()
         return
     end
-    if self.timer_widget then self.timer_widget:setText(clockText(m.time_left), self) end
+    -- Only the countdown changes: repaint its fixed-size line alone.
+    local text = clockText(m.time_left)
+    if self.timer_widget and self.timer_widget.text ~= text then
+        self.timer_widget:setText(text)
+        self:repaintPart(self.timer_widget)
+    end
     self:schedule(1, function() self:_onTick(gen) end)
 end
 
