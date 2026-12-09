@@ -128,7 +128,7 @@ end
 function PartyScreen:_onTick(gen)
     if gen ~= self._clock_gen or not self.clock then return end
     local m = self.match
-    if m:setTimeLeft(m.time_limit - self.clock:getElapsed()) then
+    if m:setTimeLeft(m.time_limit - math.floor(self.clock:getElapsed())) then
         self:_stopClock()
         self:_endRound()
         return
@@ -365,7 +365,7 @@ function PartyScreen:onPause()
     local m = self.match
     if m.phase ~= "playing" or m.time_limit <= 0 then return end
     if not m.paused and self.clock then
-        m:setTimeLeft(m.time_limit - self.clock:getElapsed())
+        m:setTimeLeft(m.time_limit - math.floor(self.clock:getElapsed()))
     end
     m.paused = not m.paused
     self:_save()

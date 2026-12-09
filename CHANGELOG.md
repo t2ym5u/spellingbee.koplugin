@@ -2,6 +2,18 @@
 
 All notable changes to this project will be documented in this file.
 
+## [1.3.6] - 2026-12-09
+
+### Fixed
+- The party round's clock counts whole seconds from the start (with the
+  finer game-common Timer it would have skipped a second and ended about one
+  second early).
+
+### Changed
+- Picks up game-common 1.26.0: sub-second timers, board-zoom drags
+  that add up.
+
+
 ## [1.3.5] - 2026-12-09
 
 ### Changed
